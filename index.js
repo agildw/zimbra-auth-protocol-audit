@@ -13,7 +13,6 @@ const parsedAuthLog = authLog
   .map((line) => {
     //webmail
     if (line.includes("protocol=soap")) {
-      // 2025-01-19 00:00:43,564 INFO  [qtp808447015-6097808] [name=no_reply@megasyariah.co.id;ip=192.168.17.69;port=42402;soapId=5e92f196;] security - cmd=Auth; account=no_reply@megasyariah.co.id; protocol=soap;
       const name = line.match(/name=(.*?);/)?.[1];
 
       if (!name) return null;
